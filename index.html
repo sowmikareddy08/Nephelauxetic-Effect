@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nephelauxetic Effect in Transition Metal Complexes</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <h1 class="title">Nephelauxetic Effect in Transition Metal Complexes</h1>
+            
+            <div class="intro-animation">
+                <div class="orbital" style="width: 100px; height: 100px; top: 50px; left: 100px; animation-delay: 0s;"></div>
+                <div class="orbital" style="width: 120px; height: 120px; top: 40px; left: 90px; animation-delay: 0.5s;"></div>
+                <div class="orbital" style="width: 140px; height: 140px; top: 30px; left: 80px; animation-delay: 1s;"></div>
+            </div>
+            
+            <p>Explore how electron cloud expansion affects the properties of transition metal complexes through this interactive module.</p>
+            
+            <div class="btn-group">
+                <button id="start-learning">Start Learning</button>
+                <button id="explore">Explore</button>
+                <button id="quiz">Quiz</button>
+            </div>
+        </div>
+        
+        <!-- Concept Introduction Screen -->
+        <div id="concept-screen" class="screen">
+            <h2>Concept Introduction</h2>
+            
+            <div class="two-column">
+                <div class="text-content">
+                    <h3>What is the Nephelauxetic Effect?</h3>
+                    <p>The nephelauxetic effect refers to the expansion of electron clouds in metal ions when they form coordination complexes with ligands.</p>
+                    
+                    <h3>Nephelauxetic Parameter (β)</h3>
+                    <p>The nephelauxetic parameter β quantifies this effect:</p>
+                    <p style="text-align: center; font-size: 1.2rem; margin: 15px 0;">β = B(complex) / B(free ion)</p>
+                    <p>Where B is the Racah parameter, which measures electron-electron repulsion.</p>
+                    
+                    <p>When β < 1, it indicates covalent character in the metal-ligand bond.</p>
+                </div>
+                
+                <div class="diagram-container">
+                    <h3>Free Ion vs Complex Ion</h3>
+                    <div class="orbital-diagram">
+                        <div class="orbital-cloud free-ion"></div>
+                        <p style="position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%);">Free Ion</p>
+                    </div>
+                    
+                    <div class="orbital-diagram">
+                        <div class="orbital-cloud complex-ion"></div>
+                        <p style="position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%);">Complex Ion</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button id="back-to-welcome">← Back</button>
+                <button id="to-visualization">Next → Visualization</button>
+            </div>
+        </div>
+        
+        <!-- Visualization Screen -->
+        <div id="visualization-screen" class="screen">
+            <h2>Visualization of Orbital Expansion</h2>
+            
+            <div class="visualization-container">
+                <div class="animation-window">
+                    <div class="orbital-visual" id="orbital-visual" style="width: 100px; height: 100px;"></div>
+                </div>
+                
+                <div class="controls">
+                    <div class="slider-container">
+                        <label for="covalency-slider">Covalency %: <span id="covalency-value">50</span>%</label>
+                        <input type="range" id="covalency-slider" min="0" max="100" value="50" class="slider">
+                    </div>
+                    
+                    <div class="toggle-container">
+                        <button class="toggle-btn" id="free-ion-toggle">Free Ion</button>
+                        <button class="toggle-btn active" id="complex-ion-toggle">Complex Ion</button>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 20px; text-align: center; font-style: italic;">
+                    "Greater covalency → greater orbital expansion → lower Racah parameter."
+                </p>
+            </div>
+            
+            <div class="navigation">
+                <button id="back-to-concept">← Back</button>
+                <button id="to-series-builder">Next → Series Builder</button>
+            </div>
+        </div>
+        
+        <!-- Series Builder Screen -->
+        <div id="series-builder-screen" class="screen">
+            <h2>Interactive Nephelauxetic Series Builder</h2>
+            <p>Drag ligands onto the metal ion to see β values and orbital overlap</p>
+            
+            <div class="builder-container">
+                <div class="ligand-panel">
+                    <h3>Ligands</h3>
+                    <div class="ligand" draggable="true" data-ligand="F⁻" data-beta="0.8">F⁻</div>
+                    <div class="ligand" draggable="true" data-ligand="Cl⁻" data-beta="0.78">Cl⁻</div>
+                    <div class="ligand" draggable="true" data-ligand="Br⁻" data-beta="0.76">Br⁻</div>
+                    <div class="ligand" draggable="true" data-ligand="I⁻" data-beta="0.7">I⁻</div>
+                    <div class="ligand" draggable="true" data-ligand="H₂O" data-beta="0.9">H₂O</div>
+                    <div class="ligand" draggable="true" data-ligand="NH₃" data-beta="0.85">NH₃</div>
+                    <div class="ligand" draggable="true" data-ligand="CN⁻" data-beta="0.65">CN⁻</div>
+                </div>
+                
+                <div class="metal-panel" id="metal-drop-zone">
+                    <div class="metal-icon">Co³⁺</div>
+                    <p>Drop ligand here</p>
+                </div>
+                
+                <div class="output-panel">
+                    <h3>Results</h3>
+                    <p>Selected Ligand: <span id="selected-ligand">None</span></p>
+                    <p>Nephelauxetic Parameter (β): <span class="beta-value" id="beta-value">-</span></p>
+                    
+                    <div class="overlap-animation">
+                        <div class="metal-orbital"></div>
+                        <div class="ligand-orbital" id="ligand-orbital"></div>
+                    </div>
+                    
+                    <p>Position in Nephelauxetic Series: <span id="series-position">-</span></p>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button id="back-to-visualization">← Back</button>
+                <button id="to-data-visualization">Next → Data Visualization</button>
+            </div>
+        </div>
+        
+        <!-- Data Visualization Screen -->
+        <div id="data-visualization-screen" class="screen">
+            <h2>Nephelauxetic Parameter Trends</h2>
+            
+            <div class="chart-controls">
+                <label for="metal-select">Select Metal Series: </label>
+                <select id="metal-select">
+                    <option value="3d">3d Metals</option>
+                    <option value="4d">4d Metals</option>
+                    <option value="5d">5d Metals</option>
+                </select>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="beta-chart" width="800" height="400"></canvas>
+            </div>
+            
+            <div class="navigation">
+                <button id="back-to-series-builder">← Back</button>
+                <button id="to-applications">Next → Applications</button>
+            </div>
+        </div>
+        
+        <!-- Applications Screen -->
+        <div id="applications-screen" class="screen">
+            <h2>Applications of the Nephelauxetic Effect</h2>
+            
+            <h3>Effect on Magnetic Properties</h3>
+            <p>The nephelauxetic effect influences the magnetic moments of transition metal complexes by altering the energy separation between different electronic states.</p>
+            
+            <h3>Effect on Spectral Bands</h3>
+            <p>As the nephelauxetic parameter β decreases, the Racah parameter B also decreases, leading to shifts in electronic absorption bands.</p>
+            
+            <div class="comparison">
+                <div class="complex">
+                    <h4>[Cr(H₂O)₆]³⁺</h4>
+                    <p>β ≈ 0.9</p>
+                    <p>B ≈ 918 cm⁻¹</p>
+                </div>
+                <div class="complex">
+                    <h4>[CrCl₆]³⁻</h4>
+                    <p>β ≈ 0.7</p>
+                    <p>B ≈ 714 cm⁻¹</p>
+                </div>
+            </div>
+            
+            <div class="interactive-question">
+                <h3>Test Your Understanding</h3>
+                <p>Which complex has a lower Racah parameter B value?</p>
+                <button id="reveal-answer">Click to Reveal Answer</button>
+                <div class="answer" id="answer">
+                    <p>[CrCl₆]³⁻ has a lower B value because chloride ions cause a greater nephelauxetic effect than water molecules, resulting in more orbital expansion and reduced electron-electron repulsion.</p>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button id="back-to-data-visualization">← Back</button>
+                <button id="to-quiz">Next → Quiz</button>
+            </div>
+        </div>
+        
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <h2>Self-Assessment Quiz</h2>
+            
+            <div class="quiz-container">
+                <div class="question">
+                    <h3>Question 1: Order the ligands by nephelauxetic effect (strongest to weakest)</h3>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q1a1" name="q1" value="a">
+                            <label for="q1a1">F⁻ > Cl⁻ > Br⁻ > I⁻</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q1a2" name="q1" value="b">
+                            <label for="q1a2">I⁻ > Br⁻ > Cl⁻ > F⁻</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q1a3" name="q1" value="c">
+                            <label for="q1a3">Cl⁻ > F⁻ > I⁻ > Br⁻</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>Question 2: Match ligands with their effect on Racah parameter</h3>
+                    <div class="drag-drop-container">
+                        <div class="drag-items">
+                            <div class="drag-item" draggable="true" data-effect="weak">Cl⁻</div>
+                            <div class="drag-item" draggable="true" data-effect="medium">OH⁻</div>
+                            <div class="drag-item" draggable="true" data-effect="strong">CN⁻</div>
+                        </div>
+                        
+                        <div class="drop-zones">
+                            <div class="drop-zone" data-effect="weak">Weak Effect</div>
+                            <div class="drop-zone" data-effect="medium">Medium Effect</div>
+                            <div class="drop-zone" data-effect="strong">Strong Effect</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>Question 3: Calculate β given B(complex) = 700 cm⁻¹ and B(free ion) = 1000 cm⁻¹</h3>
+                    <input type="number" id="beta-calculation" step="0.01" placeholder="Enter β value">
+                </div>
+                
+                <button id="submit-quiz">Submit Answers</button>
+                
+                <div class="feedback" id="quiz-feedback"></div>
+            </div>
+            
+            <div class="navigation">
+                <button id="back-to-applications">← Back</button>
+                <button id="to-summary">Next → Summary</button>
+            </div>
+        </div>
+        
+        <!-- Summary Screen -->
+        <div id="summary-screen" class="screen">
+            <h2>Summary & Key Takeaways</h2>
+            
+            <div class="key-points">
+                <div class="key-point">The nephelauxetic effect describes the expansion of electron clouds in metal complexes.</div>
+                <div class="key-point">It is quantified by the nephelauxetic parameter β = B(complex)/B(free ion).</div>
+                <div class="key-point">When β < 1, it indicates covalent character in metal-ligand bonds.</div>
+                <div class="key-point">The nephelauxetic series orders ligands by their ability to cause orbital expansion: I⁻ > Br⁻ > Cl⁻ > F⁻.</div>
+                <div class="key-point">The effect influences both magnetic properties and spectral characteristics of complexes.</div>
+            </div>
+            
+            <div class="download-section">
+                <button id="download-notes">Download PDF Notes</button>
+            </div>
+            
+            <div class="btn-group">
+                <button id="retake-quiz">Retake Quiz</button>
+                <button id="explore-again">Explore Again</button>
+                <button id="exit-module">Exit Module</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="scripts/script.js"></script>
+</body>
+</html>
